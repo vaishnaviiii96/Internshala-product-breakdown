@@ -9,9 +9,9 @@
 
 Internshala is India's leading student internship and early-career platform. Across **2,600** scraped Internshala reviews (Aug 2024 – Dec 2026), the average rating is **4.14★** with a **16.6% 1-star rate**.
 
-Coding **483 negative reviews (1–2★)** against a 7-theme codebook—where **253 (52.4%)** matched ≥1 specific theme and **230 (47.6%)** were generic/short complaints (avg 19.6 words)—reveals that **Fake / Scam Listings & Unverified Employers** is the #1 specific driver of dissatisfaction: **24.0% of negative reviews (116/483; 95% Wilson CI: 20.4%–28.0%; 94.0% 1-star)**, followed by **Aggressive Paid Course Upsells (15.1%, n=73)** and **Application Ghosting (7.5%, n=36)**. Across *all* 2,600 reviews (including 3–5★), `fake_scam_listings` appears in **50.4 per 1,000 reviews (131/2,600)**. Across all three benchmarked apps, scam/fake-listing complaints are a top negative theme (24.0% for Internshala vs. 17.0% for Apna and 13.2% for Naukri); Internshala's point estimate is higher, though 95% Wilson CIs overlap.
+Coding **483 negative reviews (1–2★, 18.6% of sample)** against a 7-theme codebook—where **253 (52.4%)** matched ≥1 specific theme and **230 (47.6%)** were generic/short complaints (avg 19.6 words)—reveals that **Fake / Scam Listings & Unverified Employers** is the #1 specific driver of dissatisfaction: **24.0% of negative reviews (116/483; 95% Wilson CI: 20.4%–28.0%; 94.0% 1-star)**—noting that this regex category captures both true fee scams and low-quality/unresponsive listings users label "fake"—followed by **Aggressive Paid Course Upsells (15.1%, n=73)** and **Application Ghosting (7.5%, n=36)**. Across *all* 2,600 reviews (including 3–5★), `fake_scam_listings` appears in **50.4 per 1,000 reviews (131/2,600)**. Across all three benchmarked apps, scam/fake-listing complaints are a top negative theme (24.0% for Internshala vs. 17.0% for Apna and 13.2% for Naukri); Internshala's point estimate is higher, though 95% Wilson CIs overlap.
 
-**Recommendation:** Launch **"Trust Shield"**—a 3-part verification, pre-apply safety check, and 1-tap scam reporting flow. In a RICE comparison with a breakeven sensitivity check against *Paid-Course Opt-Out* and *7-Day Employer Response SLA*, Trust Shield delivers the highest strategic impact (**RICE = 72,000** at 4.0 person-months) by directly addressing the #1 trust leak.
+**Recommendation:** Execute a **sequenced roadmap**—ship the **Paid-Course Opt-Out Toggle** (1.5 person-months) as a **quick win**, while building **"Trust Shield"** (4.0 person-months) as the **main structural bet** (verification badges, pre-apply safety check, 1-tap scam reporting).
 
 ---
 
@@ -64,7 +64,7 @@ To control for different overall star distributions, we compare `fake_scam_listi
 
 ### Existing Feature Audit & Competitor Context
 - **What Internshala Already Has (verified via live listing audit):** Internshala listings display an `"Actively hiring"` badge, posting recency, and applicant count, but **no visible employer verification badge** or **pre-apply safety check** in the listing header. **Why the gap persists:** Students cannot tell whether an employer has completed GST/MCA/domain verification before applying, and there is no 1-tap structured scam-report flow on the card.
-- **Competitor Context:** **Naukri** surfaces company ratings and review counts directly on job cards (e.g., `3.9★ | 1,355 Reviews`), giving applicants an immediate trust signal; within negative reviews in our sample, `fake_scam_listings` shares are **13.2%** (Naukri) and **17.0%** (Apna) vs. **24.0%** for Internshala. *(Observed correlation, not causal proof.)*
+- **Competitor Context:** **Naukri** surfaces company ratings and review counts directly on job cards (e.g., `3.9★ | 1,355 Reviews`). Within negative reviews in our sample, `fake_scam_listings` shares are **13.2%** (Naukri) and **17.0%** (Apna) vs. **24.0%** for Internshala, though the 25-day vs. 28-month window difference makes this descriptive rather than conclusive.
 
 ---
 
@@ -78,9 +78,10 @@ To control for different overall star distributions, we compare `fake_scam_listi
 | **2. Paid-Course Upsell Opt-Out Toggle** | 80,000 | 1.5 (Med) | 85% | 1.5 | **68,000** |
 | **3. 7-Day Employer Response SLA & Auto-Close** | 100,000 | 2.0 (High) | 70% | 3.0 | **46,667** |
 
-**Breakeven & Strategic Rationale:**
+**Breakeven, Reach Range & Sequenced Strategy:**
+- **Reach Sensitivity (Low / Base / High):** Scaling Reach proportionally across **60k / 120k / 200k** affected applicants/mo preserves the exact same RICE ranking (`36k / 72k / 120k` vs. `34k / 68k / 113k`).
 - **Breakeven:** `72,000` vs. `68,000` is close—if Trust Shield Effort exceeds **4.2 person-months** or Confidence drops below **76%**, the Opt-Out Toggle wins on raw RICE.
-- **Why not ship the cheaper Opt-Out Toggle first?** Trust Shield addresses **potential financial/trust harm** (24.0% of negative reviews, 94.0% 1-star severity; pending manual precision check to separate fee scams from low-quality listings) and platform-level brand risk. We also *assume* (not a proven finding) that an upsell opt-out carries higher short-term EdTech revenue risk, making Trust Shield the higher-leverage first bet.
+- **Sequenced Roadmap:** Rather than treating this as an either/or choice, ship the **Paid-Course Opt-Out Toggle** first as a **1.5 person-month quick win**, while staffing **Trust Shield** (4.0 person-months) as the **main structural bet** to address potential financial/trust harm (24.0% of negative reviews, 94.0% 1-star severity).
 
 ---
 
@@ -100,8 +101,8 @@ Built an interactive clickable prototype in [`prototype/index.html`](prototype/i
 
 - **North Star Metric:** **Overall Application-to-Interview Conversion Rate** (% of *all* applications—not just verified ones—that result in a shortlist/message within 7 days, preventing gaming by shrinking the verified pool).
 - **Success Metrics:**
-  - **Confirmed-Fraudulent Application Share:** % of applications going to listings later removed or confirmed fraudulent (avoids the reporting-bias trap where 1-tap reporting increases raw report volume even as scams fall).
-  - **Fee-Complaint Rate:** Play Store `fake_scam_listings` share of negative reviews (illustrative target: **24.0%** → **<12.0%**, a 50% reduction).
+  - **Primary — Confirmed-Fraudulent Application Share:** % of applications going to listings later removed or confirmed fraudulent (avoids the reporting-bias trap where 1-tap reporting increases raw report volume even as scams fall).
+  - **Secondary (Lagging Sentiment) — Play Store `fake_scam_listings` Share:** Tracked directionally over 60–90 days as a lagging indicator of student trust.
 - **Guardrail Metrics:**
   - Total daily applications submitted (ensure pre-apply friction doesn't drop valid applications by >5%).
   - Employer listing completion rate (ensure GST/MCA verification doesn't stall SMB onboarding).
@@ -116,4 +117,4 @@ Built an interactive clickable prototype in [`prototype/index.html`](prototype/i
 
 1. **Negativity Bias:** Play Store reviews over-represent dissatisfied users; 1–2★ reviews (18.6% of sample) are more detailed than 5★ reviews.
 2. **Rule-Based Tagging & Untagged Share:** Keyword regexes tagged 52.4% of negative reviews (253/483) and left 47.6% (230/483) untagged. Secondary-pattern audit on the 500-review sample (`n=71` tagged `fake_scam_listings` and `n=100` untagged 1–2★ reviews) measured **94.4% precision (67/71)** and a **4.0% miss rate (4/100)**.
-3. **Competitor Window & Velocity:** Apna and Naukri reviews span 25 days (Nov–Dec 2026) while Internshala spans 28 months, and within-negative-review Wilson CIs overlap slightly due to small competitor negative counts (`n=47` and `n=91`).
+4. **No Primary User Interviews:** All qualitative insights are synthesized from Play Store reviews; conducting 5–10 short student interviews would validate the underlying "why" behind application drop-offs.
