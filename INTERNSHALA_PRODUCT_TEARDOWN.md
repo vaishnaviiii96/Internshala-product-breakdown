@@ -62,6 +62,11 @@ To control for different overall star distributions, we compare `fake_scam_listi
 - **Job-to-be-Done (JTBD):** *"When I apply to internships on Internshala, I want to know the employer is legitimate and will actually review my application, so I don't waste time getting ghosted or pressured into paying registration/course fees."*
 - **Core Frustrations (from reviews):** Cannot distinguish verified companies from WhatsApp/Telegram fee-scam operators; feels misled when internship searches funnel into paid training upsells.
 
+### Qualitative User Voice (3-Question Student Check)
+- **Legitimacy Signals:** Applicants manually cross-check official websites, LinkedIn presence, corporate email domains, and clear stipend/selection details before applying.
+- **Scam / Fee Red Flags:** Redirection to WhatsApp or Telegram paired with requests for registration, security deposit, or mandatory training fees.
+- **Top Friction:** Lack of post-application communication after customizing resumes/assignments, alongside repetitive listings and paid-training offers disguised as internships.
+
 ### Existing Feature Audit & Competitor Context
 - **What Internshala Already Has (verified via live listing audit):** Internshala listings display an `"Actively hiring"` badge, posting recency, and applicant count, but **no visible employer verification badge** or **pre-apply safety check** in the listing header. **Why the gap persists:** Students cannot tell whether an employer has completed GST/MCA/domain verification before applying, and there is no 1-tap structured scam-report flow on the card.
 - **Competitor Context:** **Naukri** surfaces company ratings and review counts directly on job cards (e.g., `3.9★ | 1,355 Reviews`). Within negative reviews in our sample, `fake_scam_listings` shares are **13.2%** (Naukri) and **17.0%** (Apna) vs. **24.0%** for Internshala, though the 25-day vs. 28-month window difference makes this descriptive rather than conclusive.
@@ -118,4 +123,4 @@ Built an interactive clickable prototype in [`prototype/index.html`](prototype/i
 1. **Negativity Bias:** Play Store reviews over-represent dissatisfied users; 1–2★ reviews (18.6% of sample) are more detailed than 5★ reviews.
 2. **Rule-Based Tagging & Untagged Share:** Keyword regexes tagged 52.4% of negative reviews (253/483) and left 47.6% (230/483) untagged. Secondary-pattern audit on the 500-review sample (`n=71` tagged `fake_scam_listings` and `n=100` untagged 1–2★ reviews) measured **94.4% precision (67/71)** and a **4.0% miss rate (4/100)**.
 3. **Competitor Window & Velocity:** Apna and Naukri reviews span 25 days (Nov–Dec 2026) while Internshala spans 28 months (Aug 2024–Dec 2026), and within-negative-review Wilson CIs overlap slightly due to small competitor negative counts (`n=47` and `n=91`).
-4. **No Primary User Interviews:** All qualitative insights are synthesized from Play Store reviews; conducting 5–10 short student interviews would validate the underlying "why" behind application drop-offs.
+4. **Small Qualitative Sample:** Qualitative context comes from Play Store reviews and a 3-question student check; a broader 5–10 person interview study would further validate segment differences.
