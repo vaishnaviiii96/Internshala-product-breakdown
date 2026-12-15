@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Internshala Trust Shield — Interactive 6-Screen Prototype</title>
+  <style>
+    :root {
+      --primary: #008bdc;
+      --primary-dark: #006fb3;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --green: #16a34a;
+      --green-bg: #dcfce7;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+      --amber: #d97706;
+      --amber-bg: #fef3c7;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      display: flex; flex-direction: column; align-items: center; padding: 20px 12px 48px;
+    }
+    .header-bar {
+      max-width: 900px; width: 100%; display: flex; flex-wrap: wrap;
+      justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px;
+    }
+    .header-bar h1 { font-size: 1.15rem; margin: 0; }
+    .header-bar p { font-size: 0.85rem; color: var(--muted); margin: 2px 0 0; }
+    .screen-pills {
+      max-width: 900px; width: 100%; display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px;
+    }
+    .pill {
+      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border);
+      background: #fff; font-size: 0.8rem; cursor: pointer; font-weight: 500; color: var(--muted);
+    }
+    .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .phone-frame {
+      width: 375px; min-height: 700px; background: #fff; border-radius: 32px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.15); border: 8px solid #1e293b;
+      display: flex; flex-direction: column; overflow: hidden; position: relative;
+    }
+    .status-bar {
+      background: #1e293b; color: #fff; font-size: 0.72rem; padding: 6px 18px;
+      display: flex; justify-content: space-between;
+    }
+    .app-nav {
+      background: var(--primary); color: #fff; padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .app-nav .title { font-weight: 700; font-size: 1rem; }
+    .app-nav button {
+      background: rgba(255,255,255,0.2); border: none; color: #fff;
+      padding: 4px 10px; border-radius: 6px; font-size: 0.78rem; cursor: pointer;
+    }
+    .screen-body { flex: 1; padding: 14px; overflow-y: auto; background: #f8fafc; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; margin-bottom: 10px;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px; font-size: 0.72rem;
+      font-weight: 600; padding: 3px 8px; border-radius: 999px;
+    }
+    .badge-green { background: var(--green-bg); color: var(--green); }
+    .badge-amber { background: var(--amber-bg); color: var(--amber); }
+    .badge-red { background: var(--red-bg); color: var(--red); }
+    .btn {
+      width: 100%; padding: 10px 14px; border-radius: 8px; border: none;
+      font-weight: 600; font-size: 0.88rem; cursor: pointer; margin-top: 8px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
+    .btn-danger { background: var(--red); color: #fff; }
+    .bottom-tabs {
+      display: flex; border-top: 1px solid var(--border); background: #fff;
+    }
+    .tab {
+      flex: 1; text-align: center; padding: 10px 4px; font-size: 0.72rem;
+      color: var(--muted); cursor: pointer; border: none; background: transparent;
+    }
+    .tab.active { color: var(--primary); font-weight: 700; }
+    .muted { color: var(--muted); font-size: 0.8rem; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .check-item { display: flex; gap: 8px; align-items: flex-start; font-size: 0.82rem; margin: 8px 0; }
+    .radio-opt {
+      display: flex; align-items: center; gap: 8px; padding: 10px; border: 1px solid var(--border);
+      border-radius: 8px; margin-bottom: 8px; cursor: pointer; font-size: 0.84rem; background: #fff;
+    }
+    .toast {
+      position: absolute; bottom: 60px; left: 16px; right: 16px; background: #0f172a;
+      color: #fff; padding: 10px 14px; border-radius: 8px; font-size: 0.8rem;
+      display: none; text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="header-bar">
+    <div>
+      <h1>Internshala "Trust Shield" — Clickable 6-Screen Prototype</h1>
+      <p>Solution for #1 User Pain Point: Fake / Scam Listings (24.0% of negative reviews, n=116)</p>
+    </div>
+  </div>
+
+  <div class="screen-pills" id="pills"></div>
+
+  <div class="phone-frame">
+    <div class="status-bar"><span>9:41</span><span>5G • 88%</span></div>
+    <div class="app-nav">
+      <span class="title" id="navTitle">Internshala</span>
+      <button onclick="go(6)">🛡️ Trust Center</button>
+    </div>
+    <div class="screen-body" id="screenBody"></div>
+    <div class="toast" id="toast"></div>
+    <div class="bottom-tabs">
+      <button class="tab active" onclick="go(1)">🏠 Feed</button>
+      <button class="tab" onclick="go(5)">📋 Applied</button>
+      <button class="tab" onclick="go(6)">🛡️ Safety</button>
+    </div>
+  </div>
+
+  <script>
+    const screens = [
+      { id: 1, name: "1. Verified Feed" },
+      { id: 2, name: "2. Listing Trust Detail" },
+      { id: 3, name: "3. Pre-Apply Safety Check" },
+      { id: 4, name: "4. 1-Tap Scam Report" },
+      { id: 5, name: "5. Tracker + SLA" },
+      { id: 6, name: "6. Trust & Safety Center" },
+    ];
+
+    let current = 1;
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      setTimeout(() => (t.style.display = "none"), 2400);
+    }
+
+    function renderPills() {
+      document.getElementById("pills").innerHTML = screens
+        .map(
+          (s) =>
+            `<button class="pill ${s.id === current ? "active" : ""}" onclick="go(${s.id})">${s.name}</button>`
+        )
+        .join("");
+    }
+
+    function go(id) {
+      current = id;
+      renderPills();
+      const body = document.getElementById("screenBody");
+      const title = document.getElementById("navTitle");
+
+      if (id === 1) {
+        title.textContent = "Internships for You";
+        body.innerHTML = `
+          <div class="card" style="background:#eff6ff;border-color:#bfdbfe;">
+            <div class="row">
+              <strong style="font-size:0.85rem;">🛡️ Trust Shield Active</strong>
+              <span class="badge badge-green">Filter: Verified Only</span>
+            </div>
+            <p class="muted" style="margin:4px 0 0;">Showing MCA/GST-verified employers with ≥70% response SLA.</p>
+          </div>
+
+          <div class="card" onclick="go(2)" style="cursor:pointer;">
+            <div class="row">
+              <strong>Product Management Intern</strong>
+              <span class="badge badge-green">✓ Verified</span>
+            </div>
+            <div class="muted">Razorpay • Bengaluru • ₹25,000/mo</div>
+            <div class="row" style="margin-top:8px;">
+              <span class="muted">Avg reply: 3 days</span>
+              <span style="color:var(--primary);font-size:0.8rem;font-weight:600;">View Trust Score →</span>
+            </div>
+          </div>
+
+          <div class="card" onclick="go(2)" style="cursor:pointer;border-color:#fde68a;">
+            <div class="row">
+              <strong>Digital Marketing Intern</strong>
+              <span class="badge badge-amber">⚠ New Employer</span>
+            </div>
+            <div class="muted">Apex Growth Labs • Remote • ₹10,000/mo</div>
+            <div class="row" style="margin-top:8px;">
+              <span class="muted">Domain unverified</span>
+              <span style="color:var(--amber);font-size:0.8rem;font-weight:600;">Inspect Safety →</span>
+            </div>
+          </div>
+        `;
+      } else if (id === 2) {
+        title.textContent = "Listing & Trust Detail";
+        body.innerHTML = `
+          <div class="card">
+            <div class="row">
+              <strong>Digital Marketing Intern</strong>
+              <span class="badge badge-amber">⚠ Unverified</span>
+            </div>
+            <div class="muted">Apex Growth Labs • Remote</div>
+            <hr style="border:none;border-top:1px solid var(--border);margin:10px 0;" />
+            <strong style="font-size:0.84rem;">Employer Verification Breakdown</strong>
+            <div class="check-item"><span>✅</span><span>Phone OTP verified</span></div>
+            <div class="check-item"><span>❌</span><span>Corporate GST / MCA ID not submitted</span></div>
+            <div class="check-item"><span>❌</span><span>Using free Gmail domain instead of company domain</span></div>
+          </div>
+          <button class="btn btn-primary" onclick="go(3)">Apply Now</button>
+          <button class="btn btn-outline" style="color:var(--red);border-color:#fecaca;" onclick="go(4)">🚩 Report Suspicious Listing</button>
+        `;
+      } else if (id === 3) {
+        title.textContent = "Pre-Apply Safety Check";
+        body.innerHTML = `
+          <div class="card" style="border-color:#fde68a;background:#fffbeb;">
+            <strong>⚠ Quick Safety Check</strong>
+            <p class="muted" style="margin:6px 0 0;">This employer hasn't completed GST/MCA verification yet. Stay safe:</p>
+          </div>
+          <div class="card">
+            <div class="check-item"><span>🚫</span><span><strong>Never pay</strong> registration, training, or laptop deposit fees.</span></div>
+            <div class="check-item"><span>💬</span><span>Keep interviews on Internshala Chat—avoid unverified WhatsApp/Telegram groups.</span></div>
+            <div class="check-item"><span>🛡️</span><span>If they ask for money, tap <strong>Report</strong> for instant takedown.</span></div>
+          </div>
+          <button class="btn btn-primary" onclick="showToast('Application submitted!'); setTimeout(()=>go(5), 900)">I Understand — Submit Application</button>
+          <button class="btn btn-outline" onclick="go(2)">Cancel</button>
+        `;
+      } else if (id === 4) {
+        title.textContent = "Report Suspicious Listing";
+        body.innerHTML = `
+          <div class="card">
+            <strong style="font-size:0.9rem;">Why are you reporting Apex Growth Labs?</strong>
+            <p class="muted">Reports auto-pause listings after 3 unique flags.</p>
+            <label class="radio-opt"><input type="radio" name="r" checked /> Asked for registration / security deposit</label>
+            <label class="radio-opt"><input type="radio" name="r" /> Redirected to WhatsApp / Telegram</label>
+            <label class="radio-opt"><input type="radio" name="r" /> Fake company / MLM / Pyramid scheme</label>
+            <label class="radio-opt"><input type="radio" name="r" /> Pushing paid course instead of internship</label>
+          </div>
+          <button class="btn btn-danger" onclick="showToast('Listing flagged & hidden from your feed'); setTimeout(()=>go(6), 1000)">Submit Report</button>
+          <button class="btn btn-outline" onclick="go(2)">Back</button>
+        `;
+      } else if (id === 5) {
+        title.textContent = "My Applications";
+        body.innerHTML = `
+          <div class="card">
+            <div class="row">
+              <strong>Product Management Intern</strong>
+              <span class="badge badge-green">Shortlisted</span>
+            </div>
+            <div class="muted">Razorpay • Applied 2 days ago</div>
+            <div class="muted" style="margin-top:6px;color:var(--green);">✓ Employer responded within 7-day SLA</div>
+          </div>
+          <div class="card">
+            <div class="row">
+              <strong>Digital Marketing Intern</strong>
+              <span class="badge badge-red">Under Safety Review</span>
+            </div>
+            <div class="muted">Apex Growth Labs • Applied just now</div>
+            <div class="muted" style="margin-top:6px;">🛡 Auto-monitored by Trust Shield</div>
+          </div>
+        `;
+      } else if (id === 6) {
+        title.textContent = "Trust & Safety Center";
+        body.innerHTML = `
+          <div class="card" style="background:#f0fdf4;border-color:#bbf7d0;">
+            <strong style="color:var(--green);">🛡️ Internshala Scam-Free Guarantee</strong>
+            <p class="muted" style="margin:6px 0 0;">100% of internships on Internshala are free to apply. We never charge students for interviews.</p>
+          </div>
+          <div class="card">
+            <strong>Your Safety Impact</strong>
+            <div class="row" style="margin-top:8px;">
+              <span class="muted">Reports Submitted</span>
+              <strong>1</strong>
+            </div>
+            <div class="row" style="margin-top:6px;">
+              <span class="muted">Listings Auto-Paused</span>
+              <strong>1</strong>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="go(1)">Back to Verified Feed</button>
+        `;
+      }
+    }
+
+    go(1);
+  </script>
+</body>
+</html>
