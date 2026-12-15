@@ -79,7 +79,7 @@ To control for different overall star distributions, we compare `fake_scam_listi
 | **3. 7-Day Employer Response SLA & Auto-Close** | 100,000 | 2.0 (High) | 70% | 3.0 | **46,667** |
 
 **Breakeven, Reach Range & Sequenced Strategy:**
-- **Reach Sensitivity (Low / Base / High):** Scaling Reach proportionally across **60k / 120k / 200k** affected applicants/mo preserves the exact same RICE ranking (`36k / 72k / 120k` vs. `34k / 68k / 113k`).
+- **Non-Proportional Reach & Impact Check:** If Trust Shield's Reach is only equal to the Opt-Out Toggle's (`80,000/mo` instead of `120,000/mo`), its RICE drops to **48,000** vs. **68,000** for the Opt-Out Toggle—which directly supports the **sequenced roadmap** below.
 - **Breakeven:** `72,000` vs. `68,000` is close—if Trust Shield Effort exceeds **4.2 person-months** or Confidence drops below **76%**, the Opt-Out Toggle wins on raw RICE.
 - **Sequenced Roadmap:** Rather than treating this as an either/or choice, ship the **Paid-Course Opt-Out Toggle** first as a **1.5 person-month quick win**, while staffing **Trust Shield** (4.0 person-months) as the **main structural bet** to address potential financial/trust harm (24.0% of negative reviews, 94.0% 1-star severity).
 
@@ -117,4 +117,5 @@ Built an interactive clickable prototype in [`prototype/index.html`](prototype/i
 
 1. **Negativity Bias:** Play Store reviews over-represent dissatisfied users; 1–2★ reviews (18.6% of sample) are more detailed than 5★ reviews.
 2. **Rule-Based Tagging & Untagged Share:** Keyword regexes tagged 52.4% of negative reviews (253/483) and left 47.6% (230/483) untagged. Secondary-pattern audit on the 500-review sample (`n=71` tagged `fake_scam_listings` and `n=100` untagged 1–2★ reviews) measured **94.4% precision (67/71)** and a **4.0% miss rate (4/100)**.
+3. **Competitor Window & Velocity:** Apna and Naukri reviews span 25 days (Nov–Dec 2026) while Internshala spans 28 months (Aug 2024–Dec 2026), and within-negative-review Wilson CIs overlap slightly due to small competitor negative counts (`n=47` and `n=91`).
 4. **No Primary User Interviews:** All qualitative insights are synthesized from Play Store reviews; conducting 5–10 short student interviews would validate the underlying "why" behind application drop-offs.
