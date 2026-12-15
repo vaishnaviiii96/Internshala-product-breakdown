@@ -85,7 +85,7 @@ To control for different overall star distributions, we compare `fake_scam_listi
 | **3. 7-Day Employer Response SLA & Auto-Close** | 100,000 | 2.0 (High) | 70% | 3.0 | **46,667** |
 
 **Breakeven, Reach Range & Sequenced Strategy:**
-- **Non-Proportional Reach & Impact Check:** If Trust Shield's Reach is only equal to the Opt-Out Toggle's (`80,000/mo` instead of `120,000/mo`), its RICE drops to **48,000** vs. **68,000** for the Opt-Out Toggle. Because the ranking flips under modest changes in reach, shipping the toggle first de-risks the decision.
+- **Reach Sensitivity Check:** If Trust Shield's Reach is only equal to the Opt-Out Toggle's (`80,000/mo` instead of `120,000/mo`), its RICE drops to **48,000** vs. **68,000** for the Opt-Out Toggle. Because the ranking flips under modest changes in reach, shipping the toggle first de-risks the decision.
 - **Breakeven:** `72,000` vs. `68,000` is close—if Trust Shield Effort exceeds **4.2 person-months** or Confidence drops below **76%**, the Opt-Out Toggle wins on raw RICE.
 - **Sequenced Roadmap:** Rather than treating this as an either/or choice, ship the **Paid-Course Opt-Out Toggle** first as a **1.5 person-month quick win**, while staffing **Trust Shield** (4.0 person-months) as the **main structural bet** to address potential financial/trust harm (24.0% of negative reviews, 94.0% 1-star severity).
 
